@@ -6,3 +6,14 @@
 .claude
 references
 node_modules
+.firebase/
+apps/web/dist/
+*.log
+firebase-debug.log
+.firebaserc
+*.pem
+*serviceAccount*.json
+
+.env
+.env.*
+!.env.example
