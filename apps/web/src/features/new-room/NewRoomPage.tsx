@@ -10,6 +10,20 @@ import { useRoomStore } from '../../state/roomStore';
 import { RoomPreview } from './RoomPreview';
 
 export function NewRoomPage() {
+  // TEMPORARY: test button for Sentry. Remove after testing.
+  function ErrorButton() {
+    return (
+      <Button
+        colorScheme="red"
+        mt={4}
+        onClick={() => {
+          throw new Error('This is your first error!');
+        }}
+      >
+        Break the world
+      </Button>
+    );
+  }
   const navigate = useNavigate();
   const createRoom = useRoomStore((s) => s.createRoom);
   const [width, setWidth] = useState('12');
@@ -72,6 +86,7 @@ export function NewRoomPage() {
           <RoomPreview width={w} length={l} />
         </Box>
       </Flex>
+      <ErrorButton />
     </Box>
   );
 }
