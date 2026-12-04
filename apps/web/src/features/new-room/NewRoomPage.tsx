@@ -8,7 +8,6 @@ import {
 import { ROOM_MAX_FT, ROOM_MIN_FT, ROOM_STEP_FT, WALL_HEIGHT_FT, parseRoomSize, validateRoomSize } from '../../room/roomPlan';
 import { useRoomStore } from '../../state/roomStore';
 import { RoomPreview } from './RoomPreview';
-
 export function NewRoomPage() {
   const navigate = useNavigate();
   const createRoom = useRoomStore((s) => s.createRoom);
@@ -30,6 +29,21 @@ export function NewRoomPage() {
     if (errors.length > 0) { setCreateError('The room could not be created. Check the width and length.'); return; }
     navigate('/editor');
   };
+
+  // TEMPORARY: test button for Sentry. Remove after testing.
+  function ErrorButton() {
+    return (
+      <Button
+        colorScheme="red"
+        mt={4}
+        onClick={() => {
+          throw new Error('This is your first error!');
+        }}
+      >
+        Break the world
+      </Button>
+    );
+  }
 
   const sizeField = (id: 'width' | 'length', label: string, value: string, set: (v: string) => void, error: string | null) => (
     <FormControl isInvalid={touched[id] && error !== null} mb={4}>
@@ -72,6 +86,7 @@ export function NewRoomPage() {
           <RoomPreview width={w} length={l} />
         </Box>
       </Flex>
+      <ErrorButton/>
     </Box>
   );
 }
